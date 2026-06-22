@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png" sizes="any">
+  <link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lang');
+        var nav = (navigator.language || 'en').toLowerCase();
+        var lang = saved || (nav.indexOf('es') === 0 ? 'es' : 'en');
+        var el = document.documentElement;
+        el.classList.remove('lang-en', 'lang-es', 'no-js');
+        el.classList.add('lang-' + lang, 'js');
+        el.setAttribute('lang', lang);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="es">Saltar al contenido</span></a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Marelenio OÜ">
+        <img class="brand-logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="" aria-hidden="true" width="40" height="32">
+        <span class="brand-name">Marelenio<span class="brand-suffix">&nbsp;OÜ</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#services"><span class="en">Services</span><span class="es">Servicios</span></a>
+        <a href="#about"><span class="en">About</span><span class="es">Nosotros</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="es">Contacto</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language / Idioma">
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <small>
+        <span class="en">© 2026 Marelenio OÜ. All rights reserved.</span>
+        <span class="es">© 2026 Marelenio OÜ. Todos los derechos reservados.</span>
+      </small>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

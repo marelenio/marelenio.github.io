@@ -1,0 +1,22 @@
+# Site settings — Marelenio OÜ
+title: Marelenio OÜ
+email: marelenio.ou@gmail.com
+description: >-
+  Marelenio OÜ is a software development studio. We design, build, and ship
+  reliable web, mobile, and cloud software for teams that value craft and clarity.
+lang: en
+url: "https://marelenio.github.io"
+baseurl: ""
+
+# Build settings
+markdown: kramdown
+plugins:
+  - jekyll-feed
+
+# No theme — this site ships its own layout, styles, and scripts.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - .bundle
